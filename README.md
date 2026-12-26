@@ -566,4 +566,6 @@ python -m pytest tests/ -v
 - **Code** (`*.py` and related scripts): [MIT License](LICENSE).
 - **Data, experiment outputs and documentation** (`data/`, `experiments/` inputs and outputs, result `*.json` files, `*.md` files): [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-DATA).
 
+Exception: the case narratives in data/ and experiments/ were created with Grok (grok-3-fast, via the xAI API). The narratives, and the narrative text contained in any other file (including the training files), are not covered by the CC BY 4.0 license. Their use is subject to xAI's terms of service.
+
 If you use this repository, please cite the associated paper.
