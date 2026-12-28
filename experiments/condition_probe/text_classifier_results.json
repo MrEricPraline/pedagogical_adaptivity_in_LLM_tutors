@@ -1,0 +1,3437 @@
+{
+ "narratives_file": "experiments/gpu_session/oos_cases.json",
+ "n_cases": 200,
+ "features": "TF-IDF, 1-2 grams, min_df=2, sublinear_tf, fitted on the 200 narratives",
+ "classifier": "LogisticRegression(C=10, max_iter=1000)",
+ "validation": "StratifiedKFold(n_splits=5, shuffle=True, random_state=0)",
+ "scikit_learn": "1.10.0",
+ "metrics": {
+  "subject_family": {
+   "majority_baseline": 0.405,
+   "accuracy": 0.845,
+   "kappa": 0.7512936740342573
+  },
+  "learning_context": {
+   "majority_baseline": 0.385,
+   "accuracy": 0.86,
+   "kappa": 0.7862187440351213
+  },
+  "knowledge_state": {
+   "majority_baseline": 0.41,
+   "accuracy": 0.795,
+   "kappa": 0.6736448300565152
+  },
+  "bloom_band": {
+   "majority_baseline": 0.405,
+   "accuracy": 0.895,
+   "kappa": 0.8383869478220717
+  },
+  "learning_stage": {
+   "majority_baseline": 0.32,
+   "accuracy": 0.395,
+   "kappa": 0.14623390368671718
+  }
+ },
+ "records": [
+  {
+   "prompt_id": "P1784",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1979",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1571",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1615",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1649",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1952",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1731",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1874",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1907",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1084",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1526",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1899",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   }
+  },
+  {
+   "prompt_id": "P1520",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P0838",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1814",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1743",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P2000",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1836",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1797",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1849",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1704",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1598",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1941",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1875",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1954",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1813",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1318",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1970",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1294",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1448",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1846",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1449",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1716",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1483",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1965",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1892",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1703",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1392",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   }
+  },
+  {
+   "prompt_id": "P1957",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1984",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1819",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1995",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1427",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1447",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1646",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1949",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1860",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1565",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   }
+  },
+  {
+   "prompt_id": "P1921",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1786",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1830",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1727",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1623",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1636",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1441",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1669",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P0808",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1987",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1500",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1178",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1412",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P0844",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1761",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1769",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1630",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1881",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1377",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   }
+  },
+  {
+   "prompt_id": "P1442",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1691",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1885",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1919",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1249",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1866",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1532",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1936",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1588",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1923",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1948",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1478",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1882",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1884",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1887",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1942",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1871",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1900",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1950",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1782",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1227",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1758",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1717",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1977",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1878",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1789",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1477",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   }
+  },
+  {
+   "prompt_id": "P1677",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1888",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1996",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1812",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1877",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1746",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1435",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P0845",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1696",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1838",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1785",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1981",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1738",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1798",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1138",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1776",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1386",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1722",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1419",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1971",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1968",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1780",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1751",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1755",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1768",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1730",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1917",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1895",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P0803",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1446",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1263",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1800",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P0419",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1994",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1302",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1854",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   }
+  },
+  {
+   "prompt_id": "P1850",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1659",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1983",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1573",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1404",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1262",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1879",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P0731",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1068",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1886",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1110",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1550",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P0840",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1316",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1517",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1842",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1905",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1896",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1569",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1618",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1312",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1343",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1215",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1922",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1127",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1288",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1999",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1752",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1381",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1603",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1467",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1549",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1795",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1845",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P0923",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1399",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1151",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1174",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1932",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1170",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1894",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1973",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1883",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1624",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1765",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1212",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1946",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1988",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   }
+  },
+  {
+   "prompt_id": "P1356",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1635",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1699",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1451",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "misinformed",
+    "bloom_band": "EC",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "EC",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1927",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P0824",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1670",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1337",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "AA",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1070",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P0978",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1509",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1374",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1749",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1063",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1697",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1180",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P0353",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "natural",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1100",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "autonomous",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P1213",
+   "truth": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "humanistic",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "AA",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1270",
+   "truth": {
+    "subject_family": "natural",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "skill_building"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "collaborative",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "competency_development"
+   }
+  },
+  {
+   "prompt_id": "P1164",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "novice",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "misinformed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  },
+  {
+   "prompt_id": "P0673",
+   "truth": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "comprehensive_mastery"
+   },
+   "predicted": {
+    "subject_family": "formal",
+    "learning_context": "guided",
+    "knowledge_state": "informed",
+    "bloom_band": "RU",
+    "learning_stage": "conceptual_orientation"
+   }
+  }
+ ]
+}

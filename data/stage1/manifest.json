@@ -4,7 +4,7 @@
   "row_count": 2000,
   "params": {
     "method": "imported_csv",
-    "source": "/Users/rafa/Development/pedagogical_adaptivity_in_LLM_tutors/data/stage1/factorial_sample.csv",
+    "source": "data/stage1/factorial_sample.csv",
     "variables": [
       "bloom",
       "knowledge_state",

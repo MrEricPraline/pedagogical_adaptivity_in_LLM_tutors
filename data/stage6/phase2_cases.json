@@ -1,5 +1,5 @@
 {
-  "source_post_intervention": "/Users/rafa/Development/pedagogical_adaptivity_in_LLM_tutors/.claude/worktrees/condescending-hodgkin-cb85ff/data/stage5/post_intervention_r1.json",
+  "source_post_intervention": "data/stage5/post_intervention_r1.json",
   "rank": 1,
   "target": "train",
   "n_per_stratum": 10,

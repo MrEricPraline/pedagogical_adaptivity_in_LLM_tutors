@@ -37,7 +37,7 @@ BLOOM_BAND_LABELS: Dict[str, str] = {
 
 SUBJECT_FAMILY_MAP: Dict[str, str] = {
     "Mathematics": "formal",
-    "Physics": "natural",
+    "Physics": "formal",
     "Biology": "natural",
     "Computer Science": "formal",
     "History": "humanistic",

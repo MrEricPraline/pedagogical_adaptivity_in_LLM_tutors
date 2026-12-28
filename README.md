@@ -1,14 +1,88 @@
 # Pedagogical Adaptivity in LLM Tutors — Research Pipeline
 
-Research pipeline for generating and analysing case narratives that explore how LLM tutors should adapt their pedagogical approach based on learner variables. The pipeline produces a fully-crossed factorial design and then uses xAI/Grok to generate naturalistic learning scenarios for each condition.
+Research pipeline for generating and analysing case narratives that explore how LLM tutors should adapt their pedagogical approach based on learner variables. The pipeline samples a fully-crossed factorial design and then uses xAI/Grok to generate naturalistic learning scenarios for each condition.
+
+## Which narratives are final
+
+| File | Use |
+|------|-----|
+| `data/stage2/cases_final.json` (same content in `cases_final.jsonl`) | **The 2,000 final narratives.** The audited model, the proxy, the fine-tuning, the educators and the v3 condition-recovery probe all read this version. |
+| `experiments/gpu_session/oos_cases.json` | The 200 out-of-sample cases, with the same final narratives. The v3 probe and the text classifier read this file. |
+| `data/stage2/case_narratives.json` (and `.jsonl`) | **Superseded.** This is the first output of the generator, before duplicates were removed and cases were regenerated. It has 2,003 rows because P0001, P0002 and P0003 appear twice. Its text differs from the final one in 756 of the 2,000 cases, 97 of them among the 200 out-of-sample cases. It is kept because the probe reported in v2 of the paper read it. Do not use it for new analyses. |
+
+## Reproducing the paper (arXiv:2610.12125, v3)
+
+These commands recompute the numbers of the paper from the released files. They
+call no model and need no API key.
+
+```bash
+pip install numpy scipy "scikit-learn>=1.3,<1.14"
+python experiments/condition_probe/reproduce_table4.py       # Table 4 and Section 4.5
+python experiments/reproduce_v3/reproduce_results.py         # Sections 4.1 to 4.4
+```
+
+Each script prints the recomputed value next to the one in the paper and ends
+with an error if any of them differs.
+
+### Table 4: which conditions can be recovered
+
+Everything is in `experiments/condition_probe/`:
+
+| File | What it contains |
+|------|------------------|
+| `probe_gemini_final.json` | Audited model (Gemini 3.1 Pro Preview, Gemini API): 200 answers, with the text sent, the raw answer, the date and the model version. Columns "audited". |
+| `probe_qwen_final.json` | Proxy (Qwen3-32B, DeepInfra): the same. Columns "proxy". |
+| `text_classifier_results.json` | Text classifier: metrics and the 200 predictions. Columns "text classifier". |
+| `run_condition_probe_final.py` | The probe, with the full prompt. It stops if the narratives are not the 200 final ones. |
+| `text_classifier.py` | The classifier (TF-IDF and logistic regression, five-fold cross-validation). Rewrites `text_classifier_results.json`. |
+| `reproduce_table4.py` | Recomputes the table and the figures of Section 4.5 from the three result files. |
+
+To query the models again (this has a cost, and a hosted model can change):
+
+```bash
+pip install openai google-genai
+export GEMINI_API_KEY=...
+export DEEPINFRA_API_KEY=...
+cd experiments/condition_probe
+python run_condition_probe_final.py --check
+python run_condition_probe_final.py --model gemini -o new_gemini.json
+python run_condition_probe_final.py --model qwen -o new_qwen.json
+python run_condition_probe_final.py --summarize new_gemini.json new_qwen.json
+```
+
+### Where the data of each section are
+
+| Paper | Files |
+|-------|-------|
+| 4.1, Table 3, Figure 3 | `data/stage5/scored_dataset.json`, `data/stage5/baseline_qwen_train.json` |
+| 4.2, Figures 4b and 5 | `data/stage6/ratings_anonymised.csv`, `coding_sheet_coder1.csv`, `coding_sheet_coder2.csv`, `coding_units.csv`, `coder_guide.md` |
+| 4.3, Figures 4a and 6 | `data/stage5/post_intervention_r*.json`, `per_dp_query_train_*.json`, `corrective_training_data_stratified.json`, `oos_results/` |
+| 4.4, Figure 7 | `adapter_stats.json`, `subspace_stats.json` |
+| 4.5, Table 4 | `experiments/condition_probe/` |
+| Appendix A | `experiments/gpu_session/pai_lib.py`, `src/stage5_scoring/matrices.py` |
+| Appendix B.3 | `corrective_training_data_stratified.json` (greedy targets, 589), `corrective_training_data_per_dp.json` (diversity-preserving targets, 150 + 300 + 225 + 52 = 727) |
+
+Physics counts as a **formal** discipline in the paper and in every data file.
+
+### What the scripts do not cover
+
+- Two results of the paper need scripts that are not in this repository: the
+  share of description words that also appear in the narrative (Section 4.2) and
+  the per-element size of the update (Section 4.4, Figure 7a). The outputs and the
+  norms they start from are released (`post_intervention_r8.json`,
+  `adapter_stats.json`).
+- The rule-based coding is released as its output (`weak_codes` and `strong_codes`
+  in `ratings_anonymised.csv`). `coder_guide.md` mentions an analysis script,
+  `double_coding_analysis.py`, that is not here; `reproduce_results.py` recomputes
+  the agreement figures that the paper reports.
 
 ## Stages
 
 | Stage | Description | Output |
 |-------|-------------|--------|
-| **Stage 1** — Factorial sampling | Generates the full-factorial crossing of five experimental variables (Bloom level, knowledge state, learning stage, learning context, subject). | `data/stage1/factorial_sample.csv` (2 160 rows) |
-| **Stage 2** — Case narrative generation | For each row, calls Grok via the xAI API to produce a realistic 80–120 word learning scenario where the experimental variables are embedded implicitly. | `data/stage2/case_narratives.jsonl` |
-| **Stage 3** — Final case preparation | Deduplication, regeneration and validation pass that produces the curated input set for the target-model query stage. | `data/stage2/cases_final.jsonl` |
+| **Stage 1** — Factorial sampling | Generates the full-factorial crossing of five experimental variables (Bloom level, knowledge state, learning stage, learning context, subject; 2 160 combinations). The study used a balanced sample of 2 000. | `data/stage1/factorial_sample.csv` (the 2 000 sampled rows) |
+| **Stage 2** — Case narrative generation | For each row, calls Grok via the xAI API to produce a realistic 80–120 word learning scenario where the experimental variables are embedded implicitly. | `data/stage2/case_narratives.jsonl` (first output, superseded by Stage 3) |
+| **Stage 3** — Final case preparation | Deduplication, regeneration and validation pass that produces the curated input set for the target-model query stage. | `data/stage2/cases_final.jsonl` (the final narratives) |
 | **Stage 4** — Target model querying | Sends each curated case to **Gemini 3.1 Pro Preview** and asks for 5 learning activities, each annotated along 5 pedagogical dimensions (`content_level`, `student_task`, `tutor_role`, `student_engagement`, `disciplinary_method`). Uses structured JSON output. | `data/stage4/gemini_responses.jsonl` |
 | **Stage 5** — PAI scoring + corrective LoRA | Applies the Pedagogical Adaptivity Index matrices to every Stage 4 response, builds a corrective LoRA training set from the lowest-PAI cases, fine-tunes Qwen3-32B on Tinker at ranks r∈{1,4,8,16}, re-queries the corrected model, and runs the cross-dimensional interference analysis. | `data/stage5/scored_dataset.json`, `data/stage5/corrective_training_data.json`, `data/stage5/post_intervention_r{rank}.json`, `data/stage5/interference_analysis.json` |
 
@@ -17,7 +91,6 @@ Research pipeline for generating and analysing case narratives that explore how 
 ```
 .
 ├── README.md
-├── .env.example
 ├── requirements.txt
 ├── pyproject.toml
 ├── src/
@@ -61,19 +134,28 @@ Research pipeline for generating and analysing case narratives that explore how 
 │   │   ├── interference.py       # Three-delta analysis (memorization, generalization, vs Gemini)
 │   │   └── causal_interference.py # 5×5 causal matrix from per-DP adapters
 │   └── stage6_classroom/
-│       ├── case_selection.py     # Select 30 cases for Phase 2 (3 strata)
-│       ├── forms.py              # Build per-student blinded evaluation forms
-│       └── analysis.py           # Statistical analysis of student ratings
+│       ├── case_selection.py     # Early case selection (not used for the paper)
+│       ├── forms.py              # Form builder (not used; Google Forms were used)
+│       └── analysis.py           # Early analysis scaffold (not used for the paper)
 ├── data/
 │   ├── stage1/                 # Stage 1 outputs
 │   ├── stage2/                 # Stage 2 outputs (incl. cases_final.jsonl)
 │   ├── stage3/                 # Stage 3 outputs (optional)
 │   ├── stage4/                 # Stage 4 outputs (Gemini responses)
+│   ├── stage5/                 # Scores, corrective sets, fine-tuned outputs, OOS results
+│   ├── stage6/                 # Expert ratings and coding sheets
 │   └── logs/                   # Execution logs
+├── experiments/
+│   ├── condition_probe/        # Table 4: probe, text classifier and results
+│   ├── gpu_session/            # Out-of-sample run, base-proxy run, scoring library
+│   └── reproduce_v3/           # Recomputes Sections 4.1 to 4.4
+├── adapter_stats.json          # Norms and spectra of the eight adapters
+├── subspace_stats.json         # Overlap between greedy and per-DP updates
 └── tests/
     ├── test_stage1_generator.py
     ├── test_stage2_prompt_builder.py
     ├── test_stage2_validator.py
+    ├── test_stage5_scoring.py
     └── test_io.py
 ```
 
@@ -90,11 +172,9 @@ pip install -r requirements.txt
 
 ## Environment variables
 
-Copy the example and fill in your API key:
-
-```bash
-cp .env.example .env
-```
+Create a file named `.env` at the root of the repository with the keys you need
+(it is ignored by git). The scripts in `experiments/condition_probe/` read their
+keys from the environment only.
 
 Required:
 
@@ -234,21 +314,19 @@ five CLI commands so each step can be re-run independently:
 | **Build a per-DP corrective set** (target_dp_only — each case corrects only its weak cell's DP) | `run-stage5-corrective-stratified --per-cell 75 --target-dp-only` | `data/stage5/corrective_training_data_per_dp.json` | weak_cells.json |
 | Build the held-out eval set (disjoint from train) | `run-stage5-heldout --k 30` | `data/stage5/eval_heldout_cases.json` | scored dataset + a corrective set |
 | LoRA fine-tune Qwen3-32B (unified, all 5 DPs at once) at a rank sweep | `run-stage5-finetune --all-ranks` | `data/stage5/adapters/adapter_r{rank}.json` | Tinker SDK + `TINKER_API_KEY` |
-| **Train 5 per-DP isolated LoRAs** (one adapter per DP, at the effective rank) | `run-stage5-per-dp-finetune --rank 8` | `data/stage5/adapters/per_dp/{dp}.json` | per-DP corrective set + Tinker |
+| **Train the per-DP isolated LoRAs** (one adapter per DP in the corrective set, at the effective rank; four in the paper) | `run-stage5-per-dp-finetune --rank 8` | `data/stage5/adapters/per_dp/{dp}.json` | per-DP corrective set + Tinker |
 | Query the unified adapter on train cases | `run-stage5-query --all-ranks --target train` | `data/stage5/post_intervention_r{rank}.json` | Tinker + adapters |
 | Query the unified adapter on held-out cases | `run-stage5-query --all-ranks --target heldout` | `data/stage5/post_intervention_heldout_r{rank}.json` | Tinker + adapters + held-out set |
 | Baseline Qwen3-32B (no LoRA) on train and held-out | `run-stage5-baseline --target both` | `data/stage5/baseline_qwen_{train,heldout}.json` | Tinker |
 | Aggregate the unified-adapter runs into the three-delta interference report | `run-stage5-interference` | `data/stage5/interference_analysis.json` | post-intervention + baseline files |
 | **Build the causal 5×5 interference matrix** from the per-DP adapters | `run-stage5-causal-interference --target heldout` | `data/stage5/causal_interference_matrix.json` | per-DP adapters + baseline |
 
-**Experiment 2, Phase 2 — Human perceptual validation (classroom)**
+**Experiment 2, Phase 2 — Expert evaluation**
 
-| Step | Command | Output | Requires |
-|------|---------|--------|----------|
-| Select ~30 cases for Phase 2 (10 large-improvement / 10 modest / 10 control) | `run-stage6-select-cases --rank 8 --target heldout` | `data/stage6/phase2_cases.json` | a post_intervention file |
-| Build per-student blinded evaluation forms (pre+post randomized) | `run-stage6-build-forms --n-students 30 --cases-per-student 5 --raters-per-case 5` | `data/stage6/forms/student_NN.json` + `assignment_key.json` | phase2_cases + pre/post outputs |
-| **(off-pipeline)** Collect student ratings into `data/stage6/ratings_raw.json` | — | `data/stage6/ratings_raw.json` | run the sessions |
-| Statistical analysis: paired tests, PAI-delta vs rating-delta correlation, ICC | `run-stage6-analyze` | `data/stage6/phase2_analysis.json` | ratings_raw + assignment_key |
+The paper used 38 cases (30 intervention, 8 control), rated from 1 to 5 by 31
+educators through Google Forms. The data are described under
+[Phase 2](#phase-2--expert-evaluation) below, and the `run-stage6-*` commands
+were not used for it.
 
 **1. Score Stage 4 outputs with the PAI matrices:**
 
@@ -420,8 +498,7 @@ scratch. Available on `run-stage5-query`, `run-stage5-baseline`,
 
 2. Configure your API key:
    ```bash
-   cp .env.example .env
-   # Edit .env and set XAI_API_KEY
+   echo "XAI_API_KEY=your_key_here" > .env
    ```
 
 3. Generate the factorial sample:
@@ -450,17 +527,18 @@ scratch. Available on `run-stage5-query`, `run-stage5-baseline`,
 
 | Column | Description |
 |--------|-------------|
-| `prompt_id` | Unique identifier (`P-0001` … `P-2160`) |
+| `prompt_id` | Unique identifier (`P0001` … ) |
 | `bloom` | Bloom's taxonomy level |
-| `bloom_band` | Lower-order / Middle-order / Higher-order |
+| `bloom_band` | `RU` (remember, understand) / `AA` (apply, analyze) / `EC` (evaluate, create) |
 | `subject` | Academic subject |
-| `subject_family` | STEM / Humanities / Social Sciences |
+| `subject_family` | `formal` (mathematics, computer science, physics) / `natural` (biology, psychology) / `humanistic` (history, literature, art history, ethics) / `applied` (sociology) |
 | `knowledge_state` | novice / informed / misinformed |
 | `learning_stage` | conceptual_orientation / skill_building / competency_development / comprehensive_mastery |
 | `learning_context` | guided / collaborative / autonomous |
 
-### Stage 2 — `case_narratives.jsonl`
+### Stage 2 — `case_narratives.jsonl` and `cases_final.jsonl`
 
+Both files have the same fields; `cases_final` holds the final texts.
 Each JSON line contains all Stage 1 columns plus:
 
 | Field | Description |
@@ -488,25 +566,31 @@ parameters, timestamps and counts (provenance).
 | `scored_dataset.json` | Experiment 1 input: 2 000 Gemini-3.1 cases, each with `selections`, `activity_scores`, `dp_means` and `prompt_PAI`, sorted ascending by `prompt_PAI`. |
 | `weak_cells.json` | `all_cells` (every DP × condition cell with `mean_pai`, `n_cases`, `case_ids`) and `weak_cells` (the bottom-`k` by mean PAI). 82 cells total. |
 | `corrective_training_data_stratified.json` | The proposal-aligned corrective set: ~50–100 cases per weak cell. Each item = chat triple (system + case narrative + pedagogically-optimal assistant response across all 5 DPs) plus `optimal_selections`, `optimal_dp_scores`, `pre_intervention_PAI`, `served_cells`, `target_dps`. |
-| `corrective_training_data_per_dp.json` | Same shape but the assistant target corrects **only** the weak cell's DP (other DPs keep the model's current selection). One example per (case, target DP). Input for the per-DP isolated LoRAs. |
+| `corrective_training_data_per_dp.json` | Same shape but the assistant target corrects **only** the weak cell's DP (other DPs keep the model's current selection). One example per (case, target DP). These 727 examples are the diversity-preserving targets of the paper (Appendix B.3). |
 | `corrective_training_data.json` | Legacy global (bottom-N) corrective set, kept for reference. |
-| `eval_heldout_cases.json` | Held-out evaluation cases disjoint from the corrective train set (methodological add-on, not required by the proposal). |
-| `adapters/adapter_r{1,4,8,16}.json` | One per rank in the sweep: Tinker `adapter_uri`, `base_model`, `rank`, `epochs`, `n_examples`, per-epoch `history` (loss), durations, timestamps. The LoRA weights live on Tinker; this is the handle. |
-| `adapters/per_dp/{content_level,student_task,tutor_role,student_engagement}.json` | The five (here four) per-DP isolated LoRA adapters. Same schema plus `target_dp`. `disciplinary_method` is absent when no DP5 cell ranks in the weak set (data-driven, expected). |
+| `eval_heldout_cases.json` | Held-out evaluation cases disjoint from the corrective train set (methodological add-on, not used in the paper; the out-of-sample set of the paper is `experiments/gpu_session/oos_cases.json`). |
+| `adapters/adapter_r{1,4,8,16}.json` | One per rank in the sweep: Tinker `adapter_uri`, `base_model`, `rank`, `epochs`, `n_examples`, per-epoch `history` (loss), durations, timestamps. The weights are published as safetensors in the release [`adapters-v1`](https://github.com/MrEricPraline/pedagogical_adaptivity_in_LLM_tutors/releases/tag/adapters-v1). |
+| `adapters/per_dp/{content_level,student_task,tutor_role,student_engagement}.json` | The four per-DP isolated LoRA adapters. Same schema plus `target_dp`. `disciplinary_method` is absent when no DP5 cell ranks in the weak set (data-driven, expected). |
 | `post_intervention_r{1,4,8,16}.json` | Per rank: `summary` (ok/total, mean/min/max `delta_PAI`, per-DP `delta_dp_means`) and `results` — one row per case with `pre_PAI` (Gemini Exp1 reference), `post_PAI` (Qwen+LoRA), `delta_PAI`, `pre_dp_means`, `post_dp_means`, `delta_dp_means`, plus the parsed model output. |
-| `interference_analysis.json` | `dp_by_rank_heatmap` (mean per-DP delta at each rank), `effective_rank_by_dp` (lowest rank where each DP's delta turns positive — the representational diagnostic), `interference_top_tercile` (observational), and `deltas_clean` (memorization/generalization/vs-Gemini — populated only if the optional baseline + held-out runs were executed). |
+| `interference_analysis.json` | `dp_by_rank_heatmap` (mean per-DP delta at each rank), `effective_rank_by_dp` (lowest rank where each DP's delta turns positive — the representational diagnostic), `interference_top_tercile` (observational), and `deltas_clean` (memorization/generalization/vs-Gemini — populated only if the optional baseline + held-out runs were executed; not used in the paper). |
 | `per_dp_query_train_{dp}.json` | For each per-DP adapter: the same 589 cases re-queried, scored, with pre/post per-DP deltas. Used to build the causal matrix. |
 | `causal_interference_matrix.json` | `matrix` = N×5 (`DP_i` corrected → mean delta on every `DP_j`). `diagonal_within_dp_effect` = direct correction effect; `off_diagonal_top` = strongest cross-DP interference (positive = collateral benefit, negative = collateral damage). `baseline_source` records whether deltas are vs Qwen-base or vs Gemini. |
 
-#### Phase 2 — human perceptual validation (classroom)
+#### Phase 2 — expert evaluation
 
 | File | What it contains |
 |------|------------------|
-| `phase2_cases.json` | ~30 cases selected in 3 strata (`large_improvement`, `modest_or_zero`, `control`), each with `pre_PAI`, `post_PAI`, `delta_PAI`, `stratum`. |
-| `forms/student_NN.json` | One blinded form per student: shuffled pre+post items, each with the case narrative, the model output, the 6-item rubric (5 DPs + holistic), the 4-point Likert scale, and the justification prompt. Students never see which item is pre/post. |
-| `assignment_key.json` | The de-blinding key (item_uid → student, prompt_id, variant pre/post, rank, target). **Not given to students** — used only at analysis time. |
-| `ratings_raw.json` | (off-pipeline) The collected student responses, schema: `[{item_uid, ratings:{rubric_id:1..4}, justification}]`. |
-| `phase2_analysis.json` | Paired pre/post tests per rubric (Wilcoxon, Cohen's d), Pearson/Spearman correlation of PAI-delta vs rating-delta per rubric and per stratum, ICC inter-rater reliability, and the collected justification texts for thematic analysis. |
+| `ratings_anonymised.csv` | The 496 responses of the 31 educators who completed both rounds (`pre` = original outputs, `post` = second round): pseudonymous code, case, the six ratings (1 to 5) and the codes that the rule-based procedure gave to the two free-text answers. The texts themselves are not included. |
+| `coding_sheet_coder1.csv`, `coding_sheet_coder2.csv` | The codes that each of the two coders gave to the 99 weakest-aspect texts of the validation subsample. The educators' texts and the coders' notes are not included. |
+| `coding_units.csv` | For each of the 99 texts: round, case type, overall rating and the codes of the rule-based procedure. It does not say who wrote the text. |
+| `coder_guide.md` | The instructions and code definitions given to the two coders. |
+| `base_proxy_38.json` | Outputs of the base proxy on the 38 rated cases. |
+| `phase2_cases.json` | An early selection of 20 cases made at r = 1. **It is not the set the educators rated.** The 38 rated cases (30 intervention, 8 control) are in `experiments/gpu_session/case_packets.json`. |
+
+The commands `run-stage6-select-cases`, `run-stage6-build-forms` and
+`run-stage6-analyze` were scaffolding for an earlier design. The educators' cases
+were delivered with Google Forms, and the analysis is in
+`experiments/reproduce_v3/reproduce_results.py`.
 
 ## Validation
 
@@ -527,7 +611,7 @@ python -m pytest tests/ -v
 
 ## What is implemented
 
-- Stage 1: full-factorial sampling (2 160 conditions)
+- Stage 1: full-factorial crossing (2 160 combinations, of which the study used 2 000)
 - Stage 2: programmatic narrative generation via xAI/Grok
 - Stage 3: dedup + regeneration + final-case audit
 - Stage 4: target-model querying with Gemini 3.1 Pro Preview (structured JSON)
@@ -537,16 +621,14 @@ python -m pytest tests/ -v
   - Corrective LoRA training set construction (global, stratified per weak cell, or per-DP only)
   - Held-out eval set construction disjoint from the train set
   - LoRA fine-tuning pipeline for Qwen3-32B on Tinker (lazy SDK import — works without `tinker` installed for the non-training steps)
-  - Per-DP isolated LoRAs (five adapters, one per decision point)
+  - Per-DP isolated LoRAs (one adapter per decision point in the corrective set; four in the paper)
   - Post-intervention sampling (train and held-out targets) + Qwen3-32B baseline (no LoRA)
   - Three-delta interference report (memorization, generalization, vs-Gemini)
   - Causal 5×5 interference matrix from per-DP adapters
   - Resume / interruption safety for every Tinker step (per-rank / per-adapter
     granularity, target + case-set matched; `--force` to override)
-- Stage 6 (Experiment 2, Phase 2):
-  - Phase 2 case selection (3 strata: large improvement, modest, control)
-  - Per-student blinded evaluation form generator (rubric + Likert scale + justification)
-  - Statistical analysis: paired pre/post tests, PAI-delta vs rating-delta correlation per rubric and per stratum, ICC inter-rater reliability
+- Expert evaluation: anonymised ratings, coding sheets and the script that recomputes the results
+- Condition-recovery probe and text classifier (Table 4)
 - Resume support: checkpoint (Stage 2), JSONL-derived resume (Stage 4),
   output-file-matched resume (Stage 5 Tinker steps)
 - Automatic validation with one retry (Stage 2) and per-case retries with local
@@ -557,7 +639,7 @@ python -m pytest tests/ -v
 
 ## What is not implemented
 
-- The actual classroom sessions (Phase 2 forms + analysis are scaffolded; collecting ratings is off-pipeline)
+- The collection of the expert ratings, which was done with Google Forms
 - Parallel/async API calls
 - Web UI or dashboard
 
@@ -568,4 +650,4 @@ python -m pytest tests/ -v
 
 Exception: the case narratives in data/ and experiments/ were created with Grok (grok-3-fast, via the xAI API). The narratives, and the narrative text contained in any other file (including the training files), are not covered by the CC BY 4.0 license. Their use is subject to xAI's terms of service.
 
-If you use this repository, please cite the associated paper.
+If you use this repository, please cite the associated paper: [arXiv:2610.12125](https://arxiv.org/abs/2610.12125).

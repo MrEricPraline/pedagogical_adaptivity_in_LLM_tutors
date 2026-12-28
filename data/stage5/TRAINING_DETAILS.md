@@ -58,17 +58,18 @@ paper, con temperaturas distintas**: in-distribution a 0.7, y out-of-sample a 0.
 |---|---|---|---|---|---|
 | **Stage 2** (generación de datos) | `grok-3-fast` (xAI) | 0.8 | 300 | — | `pipeline/config.py` |
 | **Stage 4** (target-model) | `gemini-3.1-pro-preview` | 0.7 | 8192 (out) | `thinking_level: high`; salida estructurada (`response_schema` + `response_mime_type`) | `pipeline/config.py`, `stage4_query/provider_gemini.py` |
-| **Stage 5 — evaluación in-distribution (589 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **Tinker** | **0.7** | 4096 | rank sweep {1,4,8,16} + base proxy + per-DP; `num_samples=1`; `stop`=Qwen3 | `manifest_query.json`, `manifest_baseline_train.json`, `stage5_finetune/tinker_query.py` |
-| **Stage 5 — evaluación OOS / causal (200 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **vLLM** | **0.0 (greedy)** | 4096 | arms: base, greedy r8, greedy_parallel, greedy_orthogonal | `experiments/gpu_session/run_oos_gpu.py`, `run_base_control.py` |
+| **Stage 5 — evaluación in-distribution (589 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **Tinker**; base proxy sin LoRA, vía **DeepInfra** | **0.7** | 4096 | rank sweep {1,4,8,16} + base proxy + per-DP; `num_samples=1`; `stop`=Qwen3 | `manifest_query.json`, `baseline_qwen_train.json` (campo `provider`), `stage5_finetune/tinker_query.py` |
+| **Stage 5 — evaluación OOS / causal (200 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **vLLM** | **0.0 (greedy)** | 4096 | arms: base, greedy r8 (los arms `greedy_parallel` y `greedy_orthogonal` que admite el script no se ejecutaron) | `experiments/gpu_session/run_oos_gpu.py`, `run_base_control.py` |
 
 **Puntos clave:**
 
 - **Los resultados in-distribution del paper se generaron a temperature 0.7**
-  (path de sampling de Tinker). Esto incluye:
+  (sampling en Tinker para los modelos ajustados y en DeepInfra para la base proxy,
+  porque Tinker había retirado Qwen3-32B cuando se ejecutó ese arm). Esto incluye:
   - el **rank sweep de 589 casos** (monotonicidad "100% fully monotone at every
     rank including rank one", PAI por rango) — `manifest_query.json`, temp 0.7;
   - la **base proxy** (PAI 0.185 vs Gemini 0.196; repetition 0.490/0.486;
-    entropy 1.540/1.536) — `manifest_baseline_train.json`, temp 0.7;
+    entropy 1.540/1.536) — `baseline_qwen_train.json`, temp 0.7;
   - los **arms per-DP** (repetition ≈ 0.59–0.60) — `per_dp_query_train_*.json`,
     mismo path a temp 0.7.
 - **Los resultados out-of-sample / causales se generaron greedy (temp 0.0)**
@@ -76,11 +77,9 @@ paper, con temperaturas distintas**: in-distribution a 0.7, y out-of-sample a 0.
 - ⚠️ **Los dos regímenes NO son iso-decoding** (0.7 in-distribution vs 0.0 OOS).
   Al reportar, atribuir la temperatura correcta a cada tabla y, si se comparan
   directamente números in-distribution vs OOS, mencionar que el decoding difiere.
-- ⚠️ **Inconsistencia a reconciliar:** el comentario en `run_oos_gpu.py` afirma
-  que greedy *"MUST match the original pipeline (greedy decoding)"*, pero el
-  pipeline original in-distribution está registrado a **0.7** en los manifests
-  (no greedy). Conviene decidir cuál es la temperatura "canónica" que atribuyes a
-  cada resultado antes de escribir Métodos.
+- El texto de ayuda de `run_oos_gpu.py` dice que greedy *"MUST match the original
+  pipeline (greedy decoding)"*. Se refiere solo a las ejecuciones out-of-sample: el
+  pipeline in-distribution usó **0.7**, como recoge el apéndice B.5 del artículo.
 - **Reproducibilidad del decoding:** los arms OOS son greedy → deterministas
   (el `seed` de decoding no importa ahí). Los arms in-distribution (temp 0.7) son
   **estocásticos** y **no** tienen `seed` de decoding fijado (`seed = None`), así
@@ -89,48 +88,44 @@ paper, con temperaturas distintas**: in-distribution a 0.7, y out-of-sample a 0.
 - Defaults de Tinker `SamplingParams` no sobreescritos en el path 0.7:
   `top_p = 1.0`, `top_k = -1` (desactivado), `seed = None`.
 
-## 4. Qué reportar en el paper: decisiones de diseño vs. limitaciones
+## 4. Decisiones de diseño y limitaciones
 
-Ninguno de los valores anteriores revela un **error de ejecución**. Clasificación
-honesta de cara a revisores:
-
-**Van en *Método* (decisiones descritas, no disculpas):**
+**Decisiones de diseño:**
 
 - **Batch size = 1.** Elección de entrenamiento legítima (updates online, un
   `optim_step` por ejemplo); es el patrón base de Tinker. Convergió a loss
-  ~0.003, así que funcionó. Solo hay que describirlo con precisión.
+  ~0.003.
 - **α = 32 fijo.** Default estándar de Tinker, no un descuido. *Matiz de
   interpretación:* como α no escala con r, el sweep de rango covaría rango y
-  escala efectiva (α/r). La claim debe acotarse a "sweep de rango tal como se
-  configura en Tinker (α fijo)", no "efecto aislado del rango/capacidad". Es una
-  frase de encuadre, no un re-experimento.
+  escala efectiva (α/r). Los resultados se refieren al sweep de rango tal como se
+  configura en Tinker (α fijo), no al efecto aislado del rango o la capacidad.
 
-**Va en *Limitaciones* (reproducibilidad / falta de réplicas):**
+**Limitaciones (reproducibilidad y falta de réplicas):**
 
 - **Semilla de entrenamiento no fijada → una sola corrida por condición.** Dos
   consecuencias: (a) no hay reproducibilidad bit-a-bit; (b) sin réplicas, no hay
   estimación de varianza run-to-run, así que diferencias pequeñas entre rangos no
   se distinguen formalmente del ruido de inicialización. *Mitigación existente:*
   el resultado principal generaliza a 200 casos OOS, lo que reduce la
-  probabilidad de que sea un artefacto de una corrida afortunada. No invalida los
-  resultados, pero es un caveat honesto de declarar.
+  probabilidad de que sea un artefacto de una corrida afortunada.
 - **Decoding in-distribution estocástico y sin seed.** Además del seed de
   entrenamiento, los arms in-distribution se muestrearon a temperature 0.7 sin
   `seed` de decoding (ver §3), así que esos números tampoco son bit-reproducibles.
   Los arms OOS son greedy (temp 0.0) y no tienen este problema.
 
-**Punto aparte (validez, no en la lista de hiperparámetros):**
+**Nota sobre la loss:**
 
-- **Loss final ~0.003 en todos los rangos** sugiere que el modelo prácticamente
-  *memorizó* los targets correctivos (n = 589). Conecta con el "collapse"
-  observado. Es más relevante para la validez del experimento que cualquiera de
-  los seis hiperparámetros y merece análisis (train loss vs. comportamiento OOS).
+- **Loss final ~0.003 en todos los rangos** indica un ajuste muy
+  estrecho a los 589 targets correctivos durante el entrenamiento. Como esos targets
+  son monótonos por construcción, el colapso de las secuencias es lo esperable con
+  ese ajuste, aunque el modelo no siempre genera la opción con mejor puntuación en
+  cada caso (apéndice B.8 del artículo).
 
 ---
 
 *Documento generado a partir de: `data/stage5/manifest_finetune.json`,
 `data/stage5/manifest_per_dp_finetune.json`, `data/stage5/manifest_query.json`,
-`data/stage5/manifest_baseline_train.json`,
+`data/stage5/baseline_qwen_train.json`,
 `data/stage5/per_dp_query_train_*.json`,
 `data/stage5/adapters/adapter_r*.json`, `adapters_dl/*/adapter_config.json`,
 `src/stage5_finetune/tinker_train.py`, `src/stage5_finetune/tinker_query.py`,

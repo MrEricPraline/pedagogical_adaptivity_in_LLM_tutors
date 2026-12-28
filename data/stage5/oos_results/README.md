@@ -23,14 +23,17 @@ Contraste con el entrenamiento (589 casos), ya conocido:
 
 **greedy_r8 sube el PAI (+0.13 sobre base) pero colapsa la diversidad de la
 secuencia a cero** (entropía 1.53→0, monótono 0%→100%): diseña **una sola actividad
-y la repite 5 veces**. Sigue adaptando la elección al caso (varía entre alumnos),
-pero no genera secuencia.
+y la repite 5 veces**. La opción elegida todavía varía entre alumnos en
+cuatro de las cinco decisiones, pero no en la tarea cognitiva (DP2): los 200 casos
+reciben la misma opción, DP2-b.
 
 Como esto ocurre **fuera del conjunto de entrenamiento** y **reproduce clavado el
 patrón del train**, la conclusión es:
 
-> **El colapso generaliza.** La ganancia de métrica del adapter va inseparablemente
-> unida al colapso de diversidad, también en casos nunca vistos.
+> **El colapso generaliza.** En este adapter, la ganancia de métrica viene acompañada
+> del colapso de diversidad también en casos nunca vistos. Esto describe el modelo
+> entrenado, no un límite de la métrica: una secuencia variada también puede puntuar
+> alto (sección 4.3 del artículo).
 
 ## Notas de método
 

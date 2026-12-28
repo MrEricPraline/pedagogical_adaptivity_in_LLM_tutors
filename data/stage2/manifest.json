@@ -8,7 +8,7 @@
     "base_url": "https://api.x.ai/v1",
     "temperature": 0.8,
     "max_tokens": 300,
-    "input_path": "/Users/rafa/Development/pedagogical_adaptivity_in_LLM_tutors/data/stage1/factorial_sample.csv",
+    "input_path": "data/stage1/factorial_sample.csv",
     "start": 0,
     "end": 2000,
     "resume": true

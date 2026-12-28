@@ -8,8 +8,8 @@
     "n_per_stratum": 10,
     "control_threshold": 0.4,
     "modest_threshold": 0.05,
-    "input": "/Users/rafa/Development/pedagogical_adaptivity_in_LLM_tutors/.claude/worktrees/condescending-hodgkin-cb85ff/data/stage5/post_intervention_r1.json",
-    "output": "/Users/rafa/Development/pedagogical_adaptivity_in_LLM_tutors/.claude/worktrees/condescending-hodgkin-cb85ff/data/stage6/phase2_cases.json"
+    "input": "data/stage5/post_intervention_r1.json",
+    "output": "data/stage6/phase2_cases.json"
   },
   "stratum_sizes": {
     "large_improvement": 10,
