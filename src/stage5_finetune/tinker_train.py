@@ -350,7 +350,7 @@ def run_finetune(
             "epochs": epochs,
             "learning_rate": lr,
             "n_examples": len(examples),
-            "input_corrective": "data/stage5/corrective_training_data.json",
+            "input_corrective": f"data/stage5/{corrective_file}",
             "output_adapters_dir": "data/stage5/adapters",
         },
         row_count=len(ranks),

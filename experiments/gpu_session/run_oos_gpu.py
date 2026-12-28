@@ -8,7 +8,7 @@ sequence-level measures. Closes two gaps at once:
   (A) GENERALISATION  — does the collapse appear on cases the model never trained on?
       arms: base (no adapter), greedy r=8
 
-  (B) CAUSAL TEST for RQ3.2 — is the metric gain separable from the collapse?
+  (B) CAUSAL TEST for RQ2.2 — is the metric gain separable from the collapse?
       arms: greedy_parallel   (greedy projected ONTO the per-DP subspace)
             greedy_orthogonal (the residual — hypothesised collapse component)
       If greedy_parallel raises the PAI while keeping entropy high, the two

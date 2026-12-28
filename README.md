@@ -40,7 +40,7 @@ Everything is in `experiments/condition_probe/`:
 To query the models again (this has a cost, and a hosted model can change):
 
 ```bash
-pip install openai google-genai
+pip install "openai==2.32.0" "google-genai==1.73.1"
 export GEMINI_API_KEY=...
 export DEEPINFRA_API_KEY=...
 cd experiments/condition_probe
@@ -243,7 +243,7 @@ incrementally.
 **1. Install / upgrade the SDK:**
 
 ```bash
-pip install google-genai --upgrade
+pip install "google-genai>=1.51.0,<2"
 ```
 
 **2. Verify the installed version:**
@@ -300,10 +300,10 @@ Stage 4 outputs:
 
 ### Run Stage 5 — PAI scoring + corrective LoRA fine-tuning
 
-Stage 5 implements **Experiment 2, Phase 1** of the study. It is split into
+Stage 5 implements **Experiment 2** of the study. It is split into
 five CLI commands so each step can be re-run independently:
 
-**Experiment 2, Phase 1 — Corrective fine-tuning (technical)**
+**Experiment 2 — Corrective fine-tuning (technical)**
 
 | Step | Command | Output | Requires |
 |------|---------|--------|----------|
@@ -313,19 +313,19 @@ five CLI commands so each step can be re-run independently:
 | **Build a stratified corrective set** (50–100 examples per weak cell, proposal-aligned) | `run-stage5-corrective-stratified --per-cell 75` | `data/stage5/corrective_training_data_stratified.json` | weak_cells.json |
 | **Build a per-DP corrective set** (target_dp_only — each case corrects only its weak cell's DP) | `run-stage5-corrective-stratified --per-cell 75 --target-dp-only` | `data/stage5/corrective_training_data_per_dp.json` | weak_cells.json |
 | Build the held-out eval set (disjoint from train) | `run-stage5-heldout --k 30` | `data/stage5/eval_heldout_cases.json` | scored dataset + a corrective set |
-| LoRA fine-tune Qwen3-32B (unified, all 5 DPs at once) at a rank sweep | `run-stage5-finetune --all-ranks` | `data/stage5/adapters/adapter_r{rank}.json` | Tinker SDK + `TINKER_API_KEY` |
+| LoRA fine-tune Qwen3-32B (unified, all 5 DPs at once) at a rank sweep | `run-stage5-finetune --all-ranks --corrective-file corrective_training_data_stratified.json` | `data/stage5/adapters/adapter_r{rank}.json` | Tinker SDK + `TINKER_API_KEY` |
 | **Train the per-DP isolated LoRAs** (one adapter per DP in the corrective set, at the effective rank; four in the paper) | `run-stage5-per-dp-finetune --rank 8` | `data/stage5/adapters/per_dp/{dp}.json` | per-DP corrective set + Tinker |
-| Query the unified adapter on train cases | `run-stage5-query --all-ranks --target train` | `data/stage5/post_intervention_r{rank}.json` | Tinker + adapters |
+| Query the unified adapter on train cases | `run-stage5-query --all-ranks --target train --corrective-file corrective_training_data_stratified.json` | `data/stage5/post_intervention_r{rank}.json` | Tinker + adapters |
 | Query the unified adapter on held-out cases | `run-stage5-query --all-ranks --target heldout` | `data/stage5/post_intervention_heldout_r{rank}.json` | Tinker + adapters + held-out set |
-| Baseline Qwen3-32B (no LoRA) on train and held-out | `run-stage5-baseline --target both` | `data/stage5/baseline_qwen_{train,heldout}.json` | Tinker |
+| Baseline Qwen3-32B (no LoRA) on the 589 corrective cases | `python -m src.stage5_finetune.baseline_deepinfra --target train` (`baseline_deepinfra.py`) | `data/stage5/baseline_qwen_train.json` | `DEEPINFRA_API_KEY` |
 | Aggregate the unified-adapter runs into the three-delta interference report | `run-stage5-interference` | `data/stage5/interference_analysis.json` | post-intervention + baseline files |
 | **Build the causal 5×5 interference matrix** from the per-DP adapters | `run-stage5-causal-interference --target heldout` | `data/stage5/causal_interference_matrix.json` | per-DP adapters + baseline |
 
-**Experiment 2, Phase 2 — Expert evaluation**
+**Experiments 3 and 4 — Expert evaluation**
 
 The paper used 38 cases (30 intervention, 8 control), rated from 1 to 5 by 31
 educators through Google Forms. The data are described under
-[Phase 2](#phase-2--expert-evaluation) below, and the `run-stage6-*` commands
+[Experiments 3 and 4](#experiments-3-and-4--expert-evaluation) below, and the `run-stage6-*` commands
 were not used for it.
 
 **1. Score Stage 4 outputs with the PAI matrices:**
@@ -365,24 +365,27 @@ export TINKER_API_KEY="your_key_here"
 **4. LoRA fine-tune Qwen3-32B at the diagnostic rank sweep:**
 
 ```bash
-python -m src.pipeline.cli run-stage5-finetune --all-ranks --epochs 3 --lr 1e-4
+python -m src.pipeline.cli run-stage5-finetune --all-ranks --epochs 3 --lr 1e-4 \
+    --corrective-file corrective_training_data_stratified.json
 ```
 
 Or pin a single rank:
 
 ```bash
-python -m src.pipeline.cli run-stage5-finetune --rank 8
+python -m src.pipeline.cli run-stage5-finetune --rank 8 \
+    --corrective-file corrective_training_data_stratified.json
 ```
 
-The rank at which the corrective signal first lands is the
-representational-dimensionality diagnostic discussed in the study:
-low rank (r=1) suggests the pedagogical decision lives in a thin
-subspace; high rank (r=16) suggests the encoding is distributed.
+The rank sweep varies the capacity of the adapter. Because α is fixed at 32, it
+also varies the scale of the update (α/r). Each rank was trained once and
+without a fixed seed, so differences between ranks cannot be told apart from
+initialization noise (Section 5.4 of the paper).
 
 **5. Query the corrected model on the low-PAI train cases and compute deltas:**
 
 ```bash
-python -m src.pipeline.cli run-stage5-query --all-ranks --target train
+python -m src.pipeline.cli run-stage5-query --all-ranks --target train \
+    --corrective-file corrective_training_data_stratified.json
 ```
 
 For every rank with a saved adapter, the train cases are re-queried
@@ -405,14 +408,18 @@ python -m src.pipeline.cli run-stage5-query --all-ranks --target heldout
 **5c. Run the Qwen3-32B baseline (no LoRA) so we can isolate the LoRA effect:**
 
 Without this, `delta_PAI` confounds two effects: the base-model change
-(Gemini → Qwen) and the LoRA fine-tune. Run the bare base model on both
-case sets:
+(Gemini → Qwen) and the LoRA fine-tune.
+
+The base proxy of the paper was run on the 589 corrective cases through
+DeepInfra with `baseline_deepinfra.py`, because Tinker had withdrawn Qwen3-32B
+by then. Output: `baseline_qwen_train.json`. The `run-stage5-baseline` command
+does the same through Tinker and was not used for the paper. The base model was
+not run on the held-out set, so there is no `baseline_qwen_heldout.json`.
 
 ```bash
-python -m src.pipeline.cli run-stage5-baseline --target both
+export DEEPINFRA_API_KEY=...
+python -m src.stage5_finetune.baseline_deepinfra --target train
 ```
-
-Outputs: `baseline_qwen_train.json` and `baseline_qwen_heldout.json`.
 
 **6. Run the cross-dimensional interference analysis:**
 
@@ -553,13 +560,13 @@ Each JSON line contains all Stage 1 columns plus:
 | `generation_status` | `ok`, `validation_failed`, or `error` |
 | `error_message` | Error details (empty if successful) |
 
-### Experiment 2 — output files reference
+### Experiments 2 to 4 — output files reference
 
-Every file below lives in `data/stage5/` (Phase 1) or `data/stage6/`
-(Phase 2). Each data file has a sibling `manifest_*.json` with run
+Every file below lives in `data/stage5/` (Experiment 2) or `data/stage6/`
+(Experiments 3 and 4). Each data file has a sibling `manifest_*.json` with run
 parameters, timestamps and counts (provenance).
 
-#### Phase 1 — corrective fine-tuning
+#### Experiment 2 — corrective fine-tuning
 
 | File | What it contains |
 |------|------------------|
@@ -569,14 +576,14 @@ parameters, timestamps and counts (provenance).
 | `corrective_training_data_per_dp.json` | Same shape but the assistant target corrects **only** the weak cell's DP (other DPs keep the model's current selection). One example per (case, target DP). These 727 examples are the diversity-preserving targets of the paper (Appendix B.3). |
 | `corrective_training_data.json` | Legacy global (bottom-N) corrective set, kept for reference. |
 | `eval_heldout_cases.json` | Held-out evaluation cases disjoint from the corrective train set (methodological add-on, not used in the paper; the out-of-sample set of the paper is `experiments/gpu_session/oos_cases.json`). |
-| `adapters/adapter_r{1,4,8,16}.json` | One per rank in the sweep: Tinker `adapter_uri`, `base_model`, `rank`, `epochs`, `n_examples`, per-epoch `history` (loss), durations, timestamps. The weights are published as safetensors in the release [`adapters-v1`](https://github.com/MrEricPraline/pedagogical_adaptivity_in_LLM_tutors/releases/tag/adapters-v1). |
+| `adapters/adapter_r{1,4,8,16}.json` | One per rank in the sweep: Tinker `adapter_uri`, `base_model`, `rank`, `epochs`, `n_examples`, per-epoch `history` (loss), durations, timestamps. The weights are published as safetensors in the release [`adapters-v1`](https://github.com/MrEricPraline/pedagogical_adaptivity_in_LLM_tutors/releases/tag/adapters-v1). To load an adapter with PEFT or vLLM, put its two files in one folder and rename them to `adapter_model.safetensors` and `adapter_config.json`. |
 | `adapters/per_dp/{content_level,student_task,tutor_role,student_engagement}.json` | The four per-DP isolated LoRA adapters. Same schema plus `target_dp`. `disciplinary_method` is absent when no DP5 cell ranks in the weak set (data-driven, expected). |
 | `post_intervention_r{1,4,8,16}.json` | Per rank: `summary` (ok/total, mean/min/max `delta_PAI`, per-DP `delta_dp_means`) and `results` — one row per case with `pre_PAI` (Gemini Exp1 reference), `post_PAI` (Qwen+LoRA), `delta_PAI`, `pre_dp_means`, `post_dp_means`, `delta_dp_means`, plus the parsed model output. |
-| `interference_analysis.json` | `dp_by_rank_heatmap` (mean per-DP delta at each rank), `effective_rank_by_dp` (lowest rank where each DP's delta turns positive — the representational diagnostic), `interference_top_tercile` (observational), and `deltas_clean` (memorization/generalization/vs-Gemini — populated only if the optional baseline + held-out runs were executed; not used in the paper). |
+| `interference_analysis.json` | `dp_by_rank_heatmap` (mean per-DP delta at each rank), `effective_rank_by_dp` (lowest rank where each DP's delta turns positive), `interference_top_tercile` (observational), and `deltas_clean` (memorization/generalization/vs-Gemini — populated only if the optional baseline + held-out runs were executed; not used in the paper). |
 | `per_dp_query_train_{dp}.json` | For each per-DP adapter: the same 589 cases re-queried, scored, with pre/post per-DP deltas. Used to build the causal matrix. |
 | `causal_interference_matrix.json` | `matrix` = N×5 (`DP_i` corrected → mean delta on every `DP_j`). `diagonal_within_dp_effect` = direct correction effect; `off_diagonal_top` = strongest cross-DP interference (positive = collateral benefit, negative = collateral damage). `baseline_source` records whether deltas are vs Qwen-base or vs Gemini. |
 
-#### Phase 2 — expert evaluation
+#### Experiments 3 and 4 — expert evaluation
 
 | File | What it contains |
 |------|------------------|
@@ -615,7 +622,7 @@ python -m pytest tests/ -v
 - Stage 2: programmatic narrative generation via xAI/Grok
 - Stage 3: dedup + regeneration + final-case audit
 - Stage 4: target-model querying with Gemini 3.1 Pro Preview (structured JSON)
-- Stage 5 (Experiment 2, Phase 1):
+- Stage 5 (Experiment 2):
   - PAI scoring of every Stage 4 response with 11 theory-grounded matrices
   - Weak (DP × condition) cell identification from the scored dataset
   - Corrective LoRA training set construction (global, stratified per weak cell, or per-DP only)

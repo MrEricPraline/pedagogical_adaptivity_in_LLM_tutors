@@ -58,8 +58,8 @@ paper, con temperaturas distintas**: in-distribution a 0.7, y out-of-sample a 0.
 |---|---|---|---|---|---|
 | **Stage 2** (generación de datos) | `grok-3-fast` (xAI) | 0.8 | 300 | — | `pipeline/config.py` |
 | **Stage 4** (target-model) | `gemini-3.1-pro-preview` | 0.7 | 8192 (out) | `thinking_level: high`; salida estructurada (`response_schema` + `response_mime_type`) | `pipeline/config.py`, `stage4_query/provider_gemini.py` |
-| **Stage 5 — evaluación in-distribution (589 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **Tinker**; base proxy sin LoRA, vía **DeepInfra** | **0.7** | 4096 | rank sweep {1,4,8,16} + base proxy + per-DP; `num_samples=1`; `stop`=Qwen3 | `manifest_query.json`, `baseline_qwen_train.json` (campo `provider`), `stage5_finetune/tinker_query.py` |
-| **Stage 5 — evaluación OOS / causal (200 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **vLLM** | **0.0 (greedy)** | 4096 | arms: base, greedy r8 (los arms `greedy_parallel` y `greedy_orthogonal` que admite el script no se ejecutaron) | `experiments/gpu_session/run_oos_gpu.py`, `run_base_control.py` |
+| **Stage 5 — evaluación in-distribution (589 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **Tinker**; base proxy sin LoRA, vía **DeepInfra** | **0.7** | 4096 | rank sweep {1,4,8,16} + base proxy + per-DP; `num_samples=1`; `stop`=Qwen3 (Tinker). Base proxy en DeepInfra: `response_format` `json_object`, razonamiento desactivado, sin fijar `top_p` ni `top_k` | `manifest_query.json`, `baseline_qwen_train.json` (campo `provider`), `stage5_finetune/tinker_query.py`; Qwen base: `stage5_finetune/baseline_deepinfra.py` |
+| **Stage 5 — evaluación OOS / causal (200 casos, REPORTADO)** | Qwen3-32B + LoRA, vía **vLLM** | **0.0 (greedy)** | 4096 | arms: base, greedy r8 (los arms `greedy_parallel` y `greedy_orthogonal` que admite el script no se ejecutaron) | `experiments/gpu_session/run_oos_gpu.py` |
 
 **Puntos clave:**
 
@@ -73,7 +73,9 @@ paper, con temperaturas distintas**: in-distribution a 0.7, y out-of-sample a 0.
   - los **arms per-DP** (repetition ≈ 0.59–0.60) — `per_dp_query_train_*.json`,
     mismo path a temp 0.7.
 - **Los resultados out-of-sample / causales se generaron greedy (temp 0.0)**
-  (vLLM en la GPU session) — `run_oos_gpu.py`, `run_base_control.py`.
+  (vLLM en la GPU session) — `run_oos_gpu.py`.
+- `experiments/gpu_session/run_base_control.py` consultó en DeepInfra el Qwen base
+  en los 8 casos de control, con temperatura 0.0.
 - ⚠️ **Los dos regímenes NO son iso-decoding** (0.7 in-distribution vs 0.0 OOS).
   Al reportar, atribuir la temperatura correcta a cada tabla y, si se comparan
   directamente números in-distribution vs OOS, mencionar que el decoding difiere.
@@ -86,7 +88,8 @@ paper, con temperaturas distintas**: in-distribution a 0.7, y out-of-sample a 0.
   que esos números **no son bit-reproducibles** — es un segundo eje de
   no-determinismo además del seed de *entrenamiento* (§1).
 - Defaults de Tinker `SamplingParams` no sobreescritos en el path 0.7:
-  `top_p = 1.0`, `top_k = -1` (desactivado), `seed = None`.
+  `top_p = 1.0`, `top_k = -1` (desactivado), `seed = None`. `top_p = 1.0` y
+  `top_k = -1` son solo de las llamadas a Tinker; la llamada a DeepInfra no los fijó.
 
 ## 4. Decisiones de diseño y limitaciones
 
@@ -127,7 +130,7 @@ paper, con temperaturas distintas**: in-distribution a 0.7, y out-of-sample a 0.
 `data/stage5/manifest_per_dp_finetune.json`, `data/stage5/manifest_query.json`,
 `data/stage5/baseline_qwen_train.json`,
 `data/stage5/per_dp_query_train_*.json`,
-`data/stage5/adapters/adapter_r*.json`, `adapters_dl/*/adapter_config.json`,
+`data/stage5/adapters/adapter_r*.json`, los `adapter_*_config.json` de la versión `adapters-v1`,
 `src/stage5_finetune/tinker_train.py`, `src/stage5_finetune/tinker_query.py`,
 `src/pipeline/config.py`, `src/stage4_query/provider_gemini.py`,
 `experiments/gpu_session/run_oos_gpu.py`,

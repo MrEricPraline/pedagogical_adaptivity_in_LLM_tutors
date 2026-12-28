@@ -42,11 +42,12 @@ patrón del train**, la conclusión es:
 - El adapter greedy_r8 requirió renombrar la capa de salida `unembed_tokens` →
   `lm_head` (nomenclatura Tinker vs HuggingFace); pesos intactos. Que el resultado
   cuadre con el train confirma que el renombrado fue correcto.
-- base: 1/200 no reparseó (formato JSON degenerado del modelo); despreciable.
+- base: 1/200 no se pudo puntuar (P1646). El modelo eligió en DP5 la opción «i»,
+  que no existe, en dos de las cinco actividades.
 
 ## Pendiente (no hecho)
 
-- **Test causal RQ3.2** (brazos `greedy_parallel` / `greedy_orthogonal`): esos
+- **Test causal RQ2.2** (brazos `greedy_parallel` / `greedy_orthogonal`): esos
   adapters **no existen** todavía ni hay receta de construcción. Es la otra mitad
   del plan del advisor y queda para cuando llegue la receta del colaborador.
 
